@@ -6,7 +6,7 @@ Built for the **HNG Internship – Mobile Stage Three** task.
 
 ## ▶️ Try it online (no install needed)
 
-**Appetize.io demo:** _link coming soon_
+**[Open 3D Avatar Studio on Appetize.io](https://appetize.io/app/b_lk7vu6qdqvedumedssuy4pgxie)**
 
 Runs in your browser on a virtual phone. Nothing to download.
 
