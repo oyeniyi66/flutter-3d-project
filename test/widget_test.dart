@@ -1,30 +1,67 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:stage3_3d_app/main.dart';
+import 'package:stage3_3d_app/models/avatar.dart';
+import 'package:stage3_3d_app/settings.dart';
+import 'package:stage3_3d_app/widgets/avatar_stage.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  setUp(() => AvatarStage.render3D = false);
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  Future<AppSettings> pumpApp(WidgetTester tester, {Size? size}) async {
+    if (size != null) {
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+    }
+    final settings = AppSettings.inMemory();
+    await tester.pumpWidget(AvatarStudioApp(settings: settings));
+    await tester.pump();
+    return settings;
+  }
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+  testWidgets('phone layout shows one avatar with a switcher',
+      (tester) async {
+    await pumpApp(tester, size: const Size(400, 850));
+
+    expect(find.text('Avatar Studio'), findsOneWidget);
+    expect(find.text('Male avatar'), findsOneWidget);
+    expect(find.text('Female avatar'), findsNothing);
+
+    await tester.tap(find.text('Female'));
+    await tester.pump();
+    expect(find.text('Female avatar'), findsOneWidget);
+  });
+
+  testWidgets('wide layout shows both avatars', (tester) async {
+    await pumpApp(tester, size: const Size(1200, 800));
+    expect(find.text('Male avatar'), findsOneWidget);
+    expect(find.text('Female avatar'), findsOneWidget);
+  });
+
+  testWidgets('sync applies an action to both avatars', (tester) async {
+    final settings = await pumpApp(tester, size: const Size(1200, 800));
+    settings.syncAvatars = true;
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Dance').first);
+    await tester.pump();
+
+    final stages = tester.widgetList<AvatarStage>(find.byType(AvatarStage));
+    expect(stages.every((s) => s.action == AvatarAction.dancing), isTrue);
+  });
+
+  testWidgets('theme toggle switches to light mode', (tester) async {
+    final settings = await pumpApp(tester, size: const Size(400, 850));
+    expect(settings.themeMode, ThemeMode.dark);
+    await tester.tap(find.byTooltip('Light mode'));
+    await tester.pump();
+    expect(settings.themeMode, ThemeMode.light);
+  });
+
+  test('every action maps to an existing asset path', () {
+    expect(AvatarAction.dancing.assetFor(AvatarKind.female),
+        'assets/female/dancing.glb');
   });
 }

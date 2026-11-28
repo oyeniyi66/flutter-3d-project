@@ -1,2 +1,0 @@
-C:/Users/Oyeniyi John/StudioProjects/stage3_3d_app/android/app/.cxx/RelWithDebInfo/3g204u4l/armeabi-v7a/CMakeFiles/edit_cache.dir
-C:/Users/Oyeniyi John/StudioProjects/stage3_3d_app/android/app/.cxx/RelWithDebInfo/3g204u4l/armeabi-v7a/CMakeFiles/rebuild_cache.dir

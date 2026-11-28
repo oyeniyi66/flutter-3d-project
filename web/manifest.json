@@ -1,6 +1,6 @@
 {
-    "name": "stage3_3d_app",
-    "short_name": "stage3_3d_app",
+    "name": "3D Avatar Studio",
+    "short_name": "Avatar Studio",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

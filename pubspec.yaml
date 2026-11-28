@@ -1,5 +1,5 @@
 name: stage3_3d_app
-description: "A new Flutter project."
+description: "Interactive 3D avatars with switchable animations, built with Flutter."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.0+1
+version: 2.0.0+2
 
 environment:
   sdk: ^3.5.1
@@ -36,6 +36,7 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   flutter_3d_controller: ^2.1.0
+  shared_preferences: ^2.5.6
 
 
 dev_dependencies:
@@ -57,16 +58,8 @@ dev_dependencies:
 
 flutter:
   assets:
-    - assets/male/running.glb
-    - assets/male/walking.glb
-    - assets/male/jumping.glb
-    - assets/male/dancing.glb
-    - assets/male/standing.glb
-    - assets/female/running.glb
-    - assets/female/walking.glb
-    - assets/female/standing.glb
-    - assets/female/jumping.glb
-    - assets/female/dancing.glb
+    - assets/male/
+    - assets/female/
 
 
   # The following line ensures that the Material Icons font is
@@ -104,3 +97,7 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+# 2.5.x compiles native JNI code with NDK; 2.4.x is pure Kotlin and builds cleanly.
+dependency_overrides:
+  shared_preferences_android: ">=2.4.0 <2.5.0"

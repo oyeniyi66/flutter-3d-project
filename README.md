@@ -1,90 +1,95 @@
-3D Avatar Interaction
+# 🧍 3D Avatar Studio
 
-Version 1.0.0 - Published February 2025
+An interactive Flutter app with two animated 3D characters. Switch between idle, walk, run, jump and dance, rotate and zoom with your fingers, and make the app look the way you like.
 
-Contents
-Overview
-Features
-Avatar Actions
-Installation
-Usage
-FAQ
-Notes
+Built for the **HNG Internship – Mobile Stage Three** task.
 
+## ▶️ Try it online (no install needed)
 
-Overview:
+**Appetize.io demo:** _link coming soon_
 
-This Flutter application allows users to interact with 3D avatars using the flutter_3d_controller package. Users can switch between various animations for male and female avatars, including jumping, running, walking, and dancing.
-The app supports touch-based interactions, smooth animation transitions, and dynamic avatar loading. It is designed for both mobile and desktop platforms.
+Runs in your browser on a virtual phone. Nothing to download.
 
-Features: Interactive 3D avatars (Male & Female)
+---
 
-Supports multiple animations:
-Standing
-Jumping
-Running
-Walking
-Dancing
+## ✨ Features
 
+### Avatars
+- **Two 3D characters**, male and female, rendered with [`flutter_3d_controller`](https://pub.dev/packages/flutter_3d_controller)
+- **Five animations each:** Idle, Walk, Run, Jump, Dance
+- **Touch controls:** drag to rotate, pinch to zoom
+- **Playback controls:** play/pause, reset camera, back to idle
+- **Loading progress** with a percentage, and a **retry** button if a model fails to load
 
-Independent avatar controls
-Touch-based interaction for mobile
-Error handling for avatar loading
-Beautiful UI with a dark theme
+### Layout
+- **Phones:** one avatar at a time with a Male / Female switcher
+- **Tablets, desktop and web:** both avatars side by side
+- **Reset both** button in the top bar
 
+### Personalise
+Everything below is saved between launches.
+- **Theme:** System, Light or Dark (quick toggle in the top bar too)
+- **Six accent colours:** Violet, Ocean, Teal, Sunset, Rose, Lime. The whole UI recolours with Material 3.
+- **Sync avatars:** one tap plays the same action on both characters
+- **Gesture hint:** show or hide the "drag to rotate" tip
 
-Avatar Actions
+---
 
-The following actions are available for each avatar:
+## 🗂 Project structure
 
-Male Avatar/
-Standing
-Walking
-Running
-Jumping
-Dancing
+```
+lib/
+├── main.dart                  # App entry, theme wiring
+├── settings.dart              # Saved preferences + Material 3 theme builder
+├── models/
+│   └── avatar.dart            # AvatarKind and AvatarAction enums → asset paths
+├── screens/
+│   └── home_screen.dart       # Responsive layout, sync logic, top bar
+└── widgets/
+    ├── avatar_stage.dart      # 3D viewer card, controls, action chips
+    └── settings_sheet.dart    # Personalise bottom sheet
+assets/
+├── male/    {standing,walking,running,jumping,dancing}.glb
+└── female/  {standing,walking,running,jumping,dancing}.glb
+```
 
+## 🚀 Getting started
 
-Female Avatar/
-Standing
-Walking
-Running
-Jumping
-Dancing
+Requirements: Flutter 3.x (Dart 3.5+) and Android Studio or VS Code.
 
+```bash
+git clone https://github.com/oyeniyi66/flutter-3d-project.git
+cd flutter-3d-project
+flutter pub get
+flutter run
+```
 
-Installation
+### Build a release APK
 
-1. Clone the repository:  git clone https://github.com/oyeniyi66/flutter-3d-project.git
+```bash
+flutter build apk --release
+```
 
-2. Navigate to the project directory: cd flutter-3d-avatar
+The APK is written to `build/app/outputs/flutter-apk/app-release.apk`.
 
-3. Install dependencies: flutter pub get
+## 🧪 Tests
 
-4. Run the application: flutter run
+```bash
+flutter test
+```
 
+The widget tests cover the phone and wide layouts, the avatar switcher, sync mode and the theme toggle.
 
+## 🛠 Tech
 
-Usage:
+| | |
+|---|---|
+| Framework | Flutter, Material 3 |
+| 3D rendering | `flutter_3d_controller` (model-viewer in a WebView) |
+| Storage | `shared_preferences` |
+| Models | Mixamo characters and animations (.glb) |
 
-Click on action buttons to trigger animations.
-Use the refresh button to reset avatars to the standing position.
-Enjoy real-time 3D interaction with touch-enabled controls.
+## 📄 Credits
 
-
-FAQ:
-
-Are these animations preloaded?
-Yes, the animations are preloaded as .glb files and dynamically swapped when an action is selected.
-Can I use my own 3D models?
-Yes! You can replace the assets/male/.glb and assets/female/.glb files with your own models.
-What platforms does this app support?
-This app runs on Android, iOS, Windows, macOS, and Linux.
-Notes
-Ensure that you have Git Large File Storage (LFS) installed for handling .glb files.
-The flutter_3d_controller package is required for rendering 3D models.
-The application is optimized for smooth rendering performance.
-
-
-
-
+- Characters and animations: [Mixamo](https://www.mixamo.com)
+- 3D viewer: [flutter_3d_controller](https://pub.dev/packages/flutter_3d_controller)
